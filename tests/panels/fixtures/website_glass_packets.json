@@ -174,7 +174,20 @@
     }
    ],
    "preset_id": "ep75-bwry-800x480"
+  },
+  "0x004E": {
+   "drivePackets": [
+    {
+     "pid": "177",
+     "raw": "00010160ea00000001020301080202000207a50000"
+    },
+    {
+     "pid": "174",
+     "raw": "000066756c6c0000000000000000ff01000000ffffffffffffffff00000000000000008700000102e00101a5000102a2010300072902a20002a2020300032902a20007010700267824260406c0c0c00250970561018c011005650000000002e37702ffa509ef011e061e0e1c121002db0002cf0002df0002fd0102e80302dc0002dd0a02de3c02ffe302e9010104000102a20101100007000202a20201100007010202a20002120100010000"
+    }
+   ],
+   "preset_id": "ep579yr-792x272"
   }
  },
- "source": "opendisplay.org_2 origin/feat/od-epd-driver 4a32617 httpdocs/firmware/toolbox/simple-config-presets.json"
+ "source": "opendisplay.org_2 origin/feat/od-epd-driver 4a32617 httpdocs/firmware/toolbox/simple-config-presets.json; 0x004E from v3/website d9a304e"
 }

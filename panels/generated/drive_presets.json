@@ -10,7 +10,7 @@
    "opendisplay.org_2": "a1216df",
    "Firmware_Silabs": "fd3bae8"
   },
-  "panels_yaml_sha256": "dd5c55b8f446c5d24d03323499cfb7f605ad9b8006d15abc76a0283ce93df7fb"
+  "panels_yaml_sha256": "964e42059e5c6448a90ffce1bfc020a47e931db6a3747c89d064652e123c1895"
  },
  "caps": {
   "bg22": 3120,
@@ -10137,7 +10137,7 @@
    "aliases": [],
    "notes": [
     "no 2.x driver; driven from panels.yaml only",
-    "hand-written panels.yaml sequences, not on glass yet",
+    "hand-written panels.yaml sequences, kept byte-identical to the website presets; not derived from bb_epaper",
     "DOUBT: 0xB1 code_map is carried but od_epd_cfg never applies it"
    ],
    "differences": [
@@ -10163,7 +10163,7 @@
     "presets": []
    },
    "color_scheme": 3,
-   "status": "untested",
+   "status": "glass",
    "verified": "glass",
    "blocked_on": [],
    "blocked_detail": {},
@@ -10226,7 +10226,7 @@
       "max_steps": 128,
       "window": true
      },
-     "status": "untested",
+     "status": "glass",
      "verified": "glass",
      "blocked_on": [],
      "blocked_detail": {},
@@ -10290,8 +10290,8 @@
       "max_steps": 128,
       "window": false
      },
-     "status": "untested",
-     "verified": "untested",
+     "status": "glass",
+     "verified": "glass",
      "blocked_on": [],
      "blocked_detail": {},
      "modes_blocked": [],
@@ -10310,7 +10310,7 @@
         "default": true,
         "bg22": true
        },
-       "verified": "untested"
+       "verified": "glass"
       }
      ],
      "packets": [

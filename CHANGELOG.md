@@ -8,6 +8,18 @@ required for now: a version without one is released with notes that say so.
 
 ## [Unreleased]
 
+### Breaking changes
+
+- **nRF54 Channel Sounding moves to `device_flags` bit 7** (`OD_DEVICE_FLAG_CHANNEL_SOUNDING`,
+  `0x80`, protocol structs 2.7). Bit 5 is `NM420_INIT` only. A config that set bit 5 to enable
+  channel sounding (the `Firmware_NRF54` 1.1.x value) leaves it off until the config is written
+  again with bit 7.
+
+### Changed
+
+- Protocol headers vendored from opendisplay-protocol structs 2.7.
+- `0x004E` GDEY0579F52 is a glass entry, byte-identical with the website preset.
+
 ## [3.2.0]
 
 Frame layout for panels that take their frame split across two controllers or in a reordered
