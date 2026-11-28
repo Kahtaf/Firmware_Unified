@@ -134,7 +134,7 @@ coverage" below. `Firmware` is split where its two chip families differ, because
 | Partial region `0x76` | yes | yes | yes | no (fail-fast NACK) | no |
 | NFC endpoint (TNB132M) | no | no | **yes** | **yes** | no |
 | Buzzer | yes | yes | yes | no (NACK) | no |
-| Channel Sounding / ranging | no | no | **yes** (`device_flags` bit 5, default off) | no | no |
+| Channel Sounding / ranging | no | no | **yes** (`device_flags` bit 7 `OD_DEVICE_FLAG_CHANNEL_SOUNDING`, default off; `Firmware_NRF54` 1.1.x read bit 5) | no | no |
 | Field OTA (host-driven) | **none** — `ENTER_DFU` only reboots | **yes** — Adafruit bootloader BLE DFU (`bledfu.begin()`, `CMD_ENTER_DFU` sets the bootloader magic), driven by `perform_nrf_dfu`; not wired into HA (verified 2026-07-25 — targets/nordic-zephyr/README.md § "Deployed nRF52840") | firmware-complete (MCUboot + SMP BT OTA DFU) but **undriveable** — `py-opendisplay` has no SMP/mcumgr client (targets/nordic-zephyr/README.md § Bootloader) | **yes** — `.gbl` via Silabs AppLoader, the only path wired into HA | library support exists (`perform_nrf_dfu`, legacy Nordic DFU `.zip`) but unused by HA |
 | Kernel | Arduino loop / FreeRTOS | Arduino loop | Zephyr | **none** (superloop) | none |
 | Config storage | LittleFS/NVS | NVS | Zephyr settings | NVM3 | flash |

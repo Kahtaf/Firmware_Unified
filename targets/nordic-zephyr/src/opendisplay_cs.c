@@ -1,5 +1,4 @@
 #include "opendisplay_cs.h"
-#include "opendisplay_device_flags.h"
 #include "od_runtime_types.h"
 #include "od_log.h"
 
@@ -23,7 +22,7 @@ bool opendisplay_cs_config_enabled(const struct od_config *cfg)
 	if (cfg == NULL || !cfg->loaded) {
 		return false;
 	}
-	return (cfg->system_config.device_flags & DEVICE_FLAG_CHANNEL_SOUNDING) != 0u;
+	return (cfg->system_config.device_flags & OD_DEVICE_FLAG_CHANNEL_SOUNDING) != 0u;
 #endif
 }
 

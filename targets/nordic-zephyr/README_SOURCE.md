@@ -2,7 +2,7 @@
 
 Bluetooth LE ePaper firmware built with **nRF Connect SDK (NCS) + west** and **bb_epaper**.
 
-Channel Sounding / Android ranging is compiled in and **enabled at runtime** when `system_config.device_flags` bit 5 (`DEVICE_FLAG_CHANNEL_SOUNDING`, `0x20`) is set in the config packet.
+Channel Sounding / Android ranging is compiled in and **enabled at runtime** when `system_config.device_flags` bit 7 (`OD_DEVICE_FLAG_CHANNEL_SOUNDING`, `0x80`) is set in the config packet.
 
 ## Prerequisites
 
@@ -76,15 +76,15 @@ After `0x0051` the device registers the SMP service, disconnects, and re-adverti
 
 | `device_flags` bit | Name | Effect |
 |--------------------|------|--------|
-| `0x20` (bit 5) | `DEVICE_FLAG_CHANNEL_SOUNDING` | Advertise RAS UUID `0x185B`, run CS reflector on connect (pair/bond required for Android ranging) |
+| `0x80` (bit 7) | `OD_DEVICE_FLAG_CHANNEL_SOUNDING` | Advertise RAS UUID `0x185B`, run CS reflector on connect (pair/bond required for Android ranging) |
 
 Default presets leave this bit clear — normal OpenDisplay `0x2446` pipe works without bonding.
 
-For the Seeed XIAO preset (`nrf54l15-xiao`), set `device_flags` to **`0x21`** (`0x1 | 0x20`).
+For the Seeed XIAO preset (`nrf54l15-xiao`), set `device_flags` to **`0x81`** (`0x1 | 0x80`).
 
 ### Android ranging test (e.g. Pixel 10 Pro)
 
-1. Build/flash main firmware with `device_flags` bit 5 set in the config packet.
+1. Build/flash main firmware with `device_flags` bit 7 set in the config packet.
 2. Pair and bond with the phone when prompted.
 3. Expected UART/RTT logs when ranging works:
    - `CS capability exchange completed`

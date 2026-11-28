@@ -1881,17 +1881,6 @@ Seeed 2.13in mono panel; id 4 (EP213B_122x250) drives it correctly
 (HARDWARE_VERIFICATION_CHECKLIST.md § 2.13" BW (0x0004)). External follow-up: confirm which glass
 the preset is sold with and switch it to id 4, keeping a migration for devices configured as 3.
 
-## DeviceFlags bit 5 has two meanings
-
-Structs 2.6 defines bit 5 as `OD_DEVICE_FLAG_NM420_INIT` (ESP32, `sensor_aht20.cpp`). The
-`nordic-zephyr` target reads the same bit as `DEVICE_FLAG_CHANNEL_SOUNDING`
-(`targets/nordic-zephyr/src/opendisplay_device_flags.h`, `opendisplay_cs.c`), carried over from
-`Firmware_NRF54`, which ships it. Each target acts on only its own meaning, so neither misbehaves
-today, but a host cannot tell which one a config means, and a board family that needs both cannot
-have them. External follow-up in `../opendisplay-protocol`: give channel sounding its own bit (or
-reassign NM420_INIT) and document the other as target-specific, then move the Nordic define onto
-the canonical name.
-
 ## 5.79in CrowPanel EP579_792x272 (0x0033) is not checked on glass
 
 OpenDisplay/Firmware#191. The panel has two SSD1683s, each owning a 400-column half. `panels.yaml`
