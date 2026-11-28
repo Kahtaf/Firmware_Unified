@@ -22,6 +22,20 @@ right SHA to reach for; it just isn't a gate this checklist enforces.
 
 ---
 
+## SOLUM Newton Lite R23-01 BWY (BG22, 2026-11-28)
+
+One board marked `SILABS 2.9 R23-01` / `ML41A050936A` ran the stock
+BG22 3.2.0 release (`094d42598b72`) after a Bluetooth AppLoader update.
+The [importable board profile](../panels/profiles/solum-r23-01-bwy-unified.json)
+includes the panel descriptor and full-refresh drive sequence. Its panel ID
+`0x8001` is local to this profile. To reproduce on this board revision, use
+`opendisplay write-config --device <tag> solum-r23-01-bwy-unified.json`
+and compare the exported settings with the profile.
+
+- The configuration read back from the tag matched the decoded profile, including packets `0xAE` and `0xB1`.
+- A plaintext, uncompressed direct write transferred 16,128 bytes via Bluetooth. The tag acknowledged END and disconnected before the sender received refresh completion.
+- On the physical panel, a 384 × 168 landscape frame showed a white L on a black strip at the left, upright text in the middle and yellow at the upper right. A separate Mac background upload changed the center text from UNIFIED to TAG STUDIO. This verifies full refresh and orientation on this unit.
+
 ## LED runner and panel rail — dedup D1/D2/D8 (2026-08-22)
 
 Software-fixed on `fix/bg22-gate2-blockers`; nothing here is hardware-qualified. The
