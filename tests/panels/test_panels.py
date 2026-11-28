@@ -28,7 +28,9 @@ PRESETS = json.loads((P.GENERATED / "drive_presets.json").read_text())
 STREAMS = json.loads((P.GENERATED / "bbep_streams.json").read_text())
 IDS = json.loads((P.PANELS / "panel_ids.json").read_text())["ids"]
 WEB = json.loads((REPO / "tests" / "panels" / "fixtures" / "website_glass_packets.json").read_text())["panels"]
-GLASS = {"0x001C", "0x001E", "0x003A", "0x0040", "0x0036", "0x0038"}
+GLASS = {"0x001C", "0x001E", "0x003A", "0x0040", "0x0036", "0x0038", "0x004E"}
+# the glass entries that carry the 16-colour LUT modes (wave_colour / wave_edit)
+GLASS16 = GLASS - {"0x004E"}
 HAVE_CC = shutil.which(os.environ.get("CC", "cc")) is not None or shutil.which("gcc") is not None
 
 ENTRY_KEYS = {"panel_ic_type", "name", "aliases", "legacy", "verified", "status", "blocked_on",
@@ -467,24 +469,34 @@ def website_packets(key: str, ent: dict) -> list[dict]:
 
 
 class Untested(unittest.TestCase):
-    """panels.yaml entries with `status: untested`: hand-written, with no website counterpart.
-    They ship with their frame layout, `verified` is glass only through a glass report (0x004E),
-    and every sequence walks cleanly in od_epd for every class."""
-
-    SEEN = {"0x004E"}
+    """panels.yaml entries with `status: untested`: hand-written, with no website counterpart."""
 
     def test_untested_entries(self):
         ents = {k: e for k, e in yaml_entries().items() if e.get("status") == "untested"}
+        self.assertEqual(set(ents), {"0x0033"})
+        for key in ents:
+            e = PRESETS["panels"][key]
+            with self.subTest(key=key):
+                self.assertEqual(e["status"], "untested")
+                self.assertEqual(e["verified"], "untested")
+                self.assertNotIn(key, GLASS)
+                for cls in CLASSES:
+                    self.assertEqual(e["targets"][cls]["status"], "untested", cls)
+
+
+class SplitFrame(unittest.TestCase):
+    """Entries with `frame_split` HALVES ship their frame layout, and every sequence walks
+    cleanly in od_epd for every class with one IMAGE_SLICE per half."""
+
+    def test_split_entries(self):
+        ents = {k: e for k, e in yaml_entries().items()
+                if (e.get("frame_layout") or {}).get("frame_split") == 1}
         self.assertEqual(set(ents), {"0x0033", "0x004E"})
         for key, ent in ents.items():
             e = PRESETS["panels"][key]
             with self.subTest(key=key):
-                self.assertEqual(e["status"], "untested")
-                self.assertEqual(e["verified"], "glass" if key in self.SEEN else "untested")
-                self.assertNotIn(key, GLASS)
                 self.assertEqual(e.get("frame_layout"), ent["frame_layout"])
                 for cls in CLASSES:
-                    self.assertEqual(e["targets"][cls]["status"], "untested", cls)
                     blob = bytes.fromhex(e["targets"][cls]["framed_hex"])
                     for m in e["targets"][cls]["modes"]:
                         rc, out = P.replay(blob, str(m["index"]), cls, [e["width"], e["height"]])
@@ -519,7 +531,7 @@ class Glass(unittest.TestCase):
                 self.assertEqual(mine, website_packets(key, ent))
 
     def test_colour16_is_flagged_experimental(self):
-        for key in GLASS:
+        for key in GLASS16:
             with self.subTest(key=key):
                 e = PRESETS["panels"][key]
                 flagged = {m["name"] for m in e["modes"] if m.get("experimental")}
@@ -534,7 +546,7 @@ class Glass(unittest.TestCase):
                     self.assertEqual(tail, bytes([1, 1, 1, 0xFF]) if name == "colour16" else b"", (key, name))
 
     def test_waves_match_website(self):
-        for key in GLASS:
+        for key in GLASS16:
             luts = [bytes.fromhex(p["raw"])[4:] for p in WEB[key]["drivePackets"] if p["pid"] == "175"]
             self.assertEqual(luts, [(P.PANELS / "waves" / f"{w}.bin").read_bytes()
                                     for w in ("wave_colour", "wave_edit")])

@@ -763,9 +763,9 @@ panels:
   # A32-GDEY0579F52, as driven on glass over raw SPI (checklist § 5.79" BWRY GDEY0579F52). Each
   # half is sent as row pairs (271-i, i): frame_split HALVES + row_order FOLD. The linear order
   # with the same init does not draw (checklist § 5.79" BWRY GDEY0579F52). full is on glass
-  # through glass_reports.yaml; status stays untested as the entry has no website counterpart.
+  # (glass_reports.yaml).
   - id: 0x004E
-    status: untested
+    status: glass
     name: EP579YR_792x272
     part: GDEY0579F52
     controller: IST7158
